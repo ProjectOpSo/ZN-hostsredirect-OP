@@ -44,7 +44,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
 
       - name: Build module archive
-        run: bash ./gradlew :module:zipDebug --no-daemon
+        run: ./gradlew :module:zipDebug --no-daemon
 
       - name: Upload module archive
         uses: actions/upload-artifact@v4
