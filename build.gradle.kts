@@ -27,7 +27,6 @@ val commitHash by extra(gitCommitHash)
 val abiList by extra(listOf("arm64-v8a"))
 
 val androidMinSdkVersion by extra(29)
-val androidTargetSdkVersion by extra(35)
 val androidCompileSdkVersion by extra(35)
 val androidBuildToolsVersion by extra("35.0.0")
 val androidCompileNdkVersion by extra("27.1.12297006")

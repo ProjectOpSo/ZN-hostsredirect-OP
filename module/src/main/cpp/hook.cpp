@@ -4,6 +4,7 @@
 #include <sys/stat.h>
 #include <sys/syscall.h>
 #include <sys/xattr.h>
+#include <cstring>
 
 #include "zygisk_next_api.h"
 #include "socket_utils.h"

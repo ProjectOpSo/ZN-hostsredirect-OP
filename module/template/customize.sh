@@ -1,7 +1,6 @@
 # shellcheck disable=SC2034
 SKIPUNZIP=1
 
-DEBUG=@DEBUG@
 SONAME=@SONAME@
 SUPPORTED_ABIS="@SUPPORTED_ABIS@"
 MIN_SDK=@MIN_SDK@
@@ -65,7 +64,6 @@ extract "$ZIPFILE" 'sepolicy.rule' "$TMPDIR"
 ui_print "- Extracting module files"
 extract "$ZIPFILE" 'module.prop'     "$MODPATH"
 extract "$ZIPFILE" 'post-fs-data.sh' "$MODPATH"
-extract "$ZIPFILE" 'service.sh'      "$MODPATH"
 extract "$ZIPFILE" 'zn_modules.txt'  "$MODPATH"
 mv "$TMPDIR/sepolicy.rule" "$MODPATH"
 

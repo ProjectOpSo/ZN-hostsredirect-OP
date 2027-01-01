@@ -16,9 +16,6 @@ val abiList: List<String> by rootProject.extra
 val androidMinSdkVersion: Int by rootProject.extra
 
 android {
-    buildFeatures {
-        prefab = true
-    }
     defaultConfig {
         ndk {
             abiFilters.addAll(abiList)
@@ -34,11 +31,6 @@ android {
         }
     }
     externalNativeBuild {
-        /*
-        ndkBuild {
-            path("src/main/cpp/Android.mk")
-        }
-        */
         cmake {
             path("src/main/cpp/CMakeLists.txt")
         }
@@ -71,7 +63,7 @@ androidComponents.onVariants { variant ->
             into(moduleDir)
             from(rootProject.layout.projectDirectory.file("README.md"))
             from(layout.projectDirectory.file("template")) {
-                exclude("module.prop", "customize.sh", "post-fs-data.sh", "service.sh", "zn_modules.txt")
+                exclude("module.prop", "customize.sh", "post-fs-data.sh", "zn_modules.txt")
                 filter<FixCrLfFilter>("eol" to FixCrLfFilter.CrLf.newInstance("lf"))
             }
             from(layout.projectDirectory.file("template")) {
@@ -84,9 +76,8 @@ androidComponents.onVariants { variant ->
                 )
             }
             from(layout.projectDirectory.file("template")) {
-                include("customize.sh", "post-fs-data.sh", "service.sh")
+                include("customize.sh", "post-fs-data.sh")
                 val tokens = mapOf(
-                    "DEBUG" to if (buildTypeLowered == "debug") "true" else "false",
                     "SONAME" to moduleId,
                     "SUPPORTED_ABIS" to supportedAbis,
                     "MIN_SDK" to androidMinSdkVersion.toString()
@@ -165,8 +156,4 @@ androidComponents.onVariants { variant ->
             commandLine("adb", "reboot")
         }
     }
-}
-
-dependencies {
-    implementation(libs.cxx)
 }
